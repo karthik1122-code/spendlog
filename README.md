@@ -6,6 +6,31 @@ It is for students and anyone who wants to know where their money went before th
 
 **Stack:** React (Vite) · Express 5 · MongoDB with Mongoose · JWT in an httpOnly cookie · bcrypt
 
+Live demo: [spendlog-e525.onrender.com](https://spendlog-e525.onrender.com). It runs on a free Render server, so the first visit can take about 30 seconds to wake up.
+
+## At a glance
+
+**Why build something this small.** I built it to be explained end to end in an interview: every route, query and test is something I can walk through. The interesting parts are the ones that usually get skipped: every query is scoped to the logged-in user, failed logins are rate limited, search runs on the server with paging, and CSV export neutralises spreadsheet formulas.
+
+**Measured results** (run them yourself):
+
+| Check | Result | Command |
+|---|---|---|
+| API tests, no database needed (the app factory takes injected models) | 23 of 23 pass | `npm test` |
+| Browser journey in CI: sign up, add, edit, delete with undo, reload, search | runs on every push against a MongoDB service | `npm run test:e2e` |
+| Login rate limit | after 5 wrong passwords, logins are refused with 429, even with the right password | `server/tests/api.test.js` |
+
+**Honest limits.** No bank import or multi-currency, and no shared budgets. It is a single-user tracker on purpose.
+
+## How it works
+
+```mermaid
+flowchart LR
+  U[React app\nVite] -->|/api, JWT in httpOnly cookie| M[Middleware\nauth, rate limit, security headers]
+  M --> R[Routes] --> C[Controllers] --> S[Services] --> D[Mongoose models]
+  D --> DB[(MongoDB)]
+```
+
 ## Run it
 
 ```bash
@@ -13,7 +38,7 @@ npm install
 cp .env.example .env        # fill in MONGODB_URI and JWT_SECRET
 npm run server              # API on http://localhost:4000
 npm run client              # React dev server (proxies /api to the API)
-npm test                    # 16 API tests, no database needed
+npm test                    # 23 API tests, no database needed
 npm run build && MONGODB_URI=mongodb://localhost:27017/spendlog-e2e npm run test:e2e   # browser journey
 ```
 
