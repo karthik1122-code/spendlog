@@ -434,3 +434,17 @@ button { cursor: pointer; }
     line-height: calc(var(--line-h) / 2);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Skip link. Five nav stops stood between a keyboard user and the page; this
+   is the way past them. --accent / --accent-ink are the same pair the primary
+   buttons use, so the chip matches them. The target carries tabIndex={-1}:
+   Safari does not move focus to a fragment target on its own, and without it
+   the next Tab goes back to the top of the nav.
+--------------------------------------------------------------------------- */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 14px;
+  text-decoration: none; transition: top 0.2s ease; }
+.skip:focus { top: 12px; }
+#top:focus { outline: none; }
