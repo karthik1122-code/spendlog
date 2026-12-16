@@ -286,3 +286,151 @@ button { cursor: pointer; }
 /* No tabular figures: in this typeface they widen commas and full stops. Amounts are right-aligned instead. */
 .landing, .app { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 .lede, .feature p, .steps p { text-wrap: pretty; }
+
+/* ---------------------------------------------------------------
+   The page is the ledger.
+   The ruled paper, the red margin and the ballpoint ink were already
+   in the tokens and in the preview card, but the page around them was
+   a flat wash. Everything below puts the marketing page on the same
+   sheet of paper the product is about: one page of a ledger lying on
+   a desk, content kept to the right of the margin rule, section
+   breaks drawn as rules rather than empty space.
+   --------------------------------------------------------------- */
+.landing {
+  --sheet: min(1180px, 100%);
+  background-color: var(--desk);
+  background-image:
+    /* red margin rule */
+    linear-gradient(var(--margin), var(--margin)),
+    /* ruling */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--line-h) - 1px),
+      var(--rule) calc(var(--line-h) - 1px) var(--line-h)
+    ),
+    /* the sheet */
+    linear-gradient(var(--paper), var(--paper));
+  background-size: 2px 100%, var(--sheet) 100%, var(--sheet) 100%;
+  background-position:
+    calc(50% - var(--sheet) / 2 + var(--gutter)) 0,
+    center 0,
+    center 0;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+
+/* Keep the writing to the right of the margin, the way you would on
+   paper. The sheet is 1180px, the old content column 1140px, so the
+   text simply starts one gutter in. */
+@media (min-width: 900px) {
+  .landing .site-nav,
+  .landing .hero,
+  .landing .section,
+  .landing .foot {
+    padding-left: calc((100vw - min(1180px, 100vw)) / 2 + var(--gutter) + 18px);
+    padding-right: calc((100vw - min(1180px, 100vw)) / 2 + 28px);
+    max-width: none;
+    margin-inline: 0;
+  }
+  /* The hero sits on the ruling rather than floating above it. */
+  .landing .hero {
+    padding-top: calc(var(--line-h) * 2);
+    padding-bottom: calc(var(--line-h) * 2);
+  }
+  .landing .section {
+    padding-top: calc(var(--line-h) * 1.5);
+    padding-bottom: calc(var(--line-h) * 1.5);
+  }
+}
+
+/* A rule closes each section, as a ledger page would. */
+.landing .section + .section,
+.landing .foot {
+  border-top: 1px solid var(--rule-strong);
+}
+
+/* The nav is part of the sheet, not a floating bar over it. */
+.landing .site-nav {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+/* Figures line up in columns, which is the whole point of a ledger. */
+.landing .pv-total,
+.landing .pv-rows b,
+.landing .pv-stamp,
+.landing .steps b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The features list already draws its own sheet and margin; on the
+   page's own paper that reads as paper on paper. Let it be a plain
+   ruled block instead. */
+.landing .features {
+  background: none;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+.landing .features::before {
+  display: none;
+}
+
+/* Sit the writing on the lines.
+   Ruled paper only reads as ruled paper if the text rests on the rules
+   instead of cutting through them, so every block below is a whole
+   number of rules tall and the nav is two, which keeps everything
+   downstream on the grid. */
+@media (min-width: 900px) {
+  .landing .site-nav {
+    height: calc(var(--line-h) * 2);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .landing .hero h1 {
+    font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+    line-height: calc(var(--line-h) * 1);
+    letter-spacing: -0.04em;
+  }
+  .landing .lede,
+  .landing .section > p.lede {
+    line-height: calc(var(--line-h) / 2);
+    margin-top: calc(var(--line-h) / 2);
+  }
+  .landing .fine {
+    line-height: calc(var(--line-h) / 2);
+    margin-top: calc(var(--line-h) / 2);
+  }
+  .landing .cta {
+    margin-top: calc(var(--line-h) / 2);
+  }
+  .landing .section > h2 {
+    line-height: calc(var(--line-h) * 1);
+    margin-bottom: calc(var(--line-h) / 2);
+  }
+  .landing .feature {
+    padding-block: calc(var(--line-h) / 2);
+  }
+}
+
+/* On a phone the sheet fills the screen, so the margin moves in close and
+   the writing still starts to the right of it. */
+@media (max-width: 899px) {
+  .landing {
+    --gutter: 22px;
+  }
+  .landing .site-nav,
+  .landing .hero,
+  .landing .section,
+  .landing .foot {
+    padding-left: 38px;
+    padding-right: 18px;
+  }
+  .landing .hero h1 {
+    line-height: calc(var(--line-h) * 1);
+  }
+  .landing .lede,
+  .landing .fine {
+    line-height: calc(var(--line-h) / 2);
+  }
+}
