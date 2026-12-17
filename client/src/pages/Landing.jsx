@@ -134,6 +134,7 @@ export default function Landing({ onLoggedIn }) {
   const finalRef = useReveal();
   return (
     <div className="landing">
+      <a className="skip" href="#top">Skip to the main content</a>
       <header className="site-nav">
         <a className="brand small" href="#top" aria-label="SpendLog home">Spend<span>Log</span></a>
         <nav aria-label="Main">
@@ -144,7 +145,7 @@ export default function Landing({ onLoggedIn }) {
         </nav>
       </header>
 
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <section className="hero">
           <div className="hero-copy">
             <h1>Know where your money went, before the month ends.</h1>
