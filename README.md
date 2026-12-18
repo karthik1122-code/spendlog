@@ -113,3 +113,7 @@ e2e/                       Browser tests (Playwright) against the real server an
 ## Limits
 
 Request bodies are capped at 100 kb; titles at 120 characters. Totals are calculated in JavaScript from the month's expenses, not with a MongoDB aggregation pipeline (a good next step). Failed logins are counted in MongoDB, so the lock survives restarts and is shared between servers. Password-reset email needs a Resend account with a verified sender. It is a learning project.
+
+### Instant portfolio demo
+
+Run `npm run build -- --mode sample --base /demos/spendlog/` to produce the static portfolio build in client/dist. It uses the dashboard, validation, CSV and summary code with a temporary ledger in memory. Refresh to reset. The normal build continues to use the Express API.

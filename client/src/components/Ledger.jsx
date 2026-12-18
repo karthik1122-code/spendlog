@@ -44,7 +44,9 @@ export default function Ledger({ data, filter, onFilter, query, onQuery, searchi
           <input ref={searchRef} className="search" type="search" aria-label="Search expenses" placeholder="Search all months" value={query} onChange={e => onQuery(e.target.value)} />
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <a className="chip export" href="/api/expenses.csv" download>Export CSV</a>
+        {import.meta.env.MODE === 'sample'
+          ? <button className="chip export" onClick={async () => (await import('../lib/sample.js')).downloadSample()}>Export CSV</button>
+          : <a className="chip export" href="/api/expenses.csv" download>Export CSV</a>}
       </div>
 
       <div className="filters" role="group" aria-label="Filter by category">

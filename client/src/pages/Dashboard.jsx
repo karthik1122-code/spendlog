@@ -110,10 +110,12 @@ export default function Dashboard({ user, onLogout }) {
         <div className="user">
           <span className="avatar" aria-hidden="true">{initial}</span>
           <span className="who">{user.demo ? 'Demo account' : user.email}</span>
-          <button className="link" onClick={onLogout}>Log out</button>
+          <button className="link" onClick={onLogout}>{user.sample ? 'Reset' : 'Log out'}</button>
         </div>
       </header>
 
+      {user.sample && <p className="demo-banner">Interactive sample · Changes reset on refresh.
+        <a className="link" href="https://spendlog-e525.onrender.com/">Open full app ↗</a></p>}
       {user.demo && (
         <p className="demo-banner" role="status">
           You're exploring a demo account with sample expenses. Change anything you like; it's deleted after 24 hours.
